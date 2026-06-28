@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechEvent | Gestión de Eventos Tecnológicos</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="Styles.css">
+</head>
+
+<body>
+
+<div class="contenedor">
+
+    <!--======================
+        MENU LATERAL
+    =======================-->
+
+    <aside class="sidebar">
+
+        <div class="logo">
+
+            <div class="icono-logo">
+                <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+            <h1>TechEvent</h1>
+
+            <p>Gestión de Eventos Tecnológicos</p>
+
+        </div>
+
+        <nav>
+
+            <a href="#ponentes">
+                <i class="fa-solid fa-user"></i>
+                Ponentes
+            </a>
+
+            <a href="#eventos">
+                <i class="fa-solid fa-calendar-days"></i>
+                Eventos
+            </a>
+
+        </nav>
+
+        <div class="frase">
+
+            <i class="fa-solid fa-heart"></i>
+
+            <p>
+                "La tecnología conecta ideas,
+                personas y oportunidades."
+            </p>
+
+        </div>
+
+    </aside>
+
+
+    <!--======================
+        CONTENIDO
+    =======================-->
+
+    <main class="contenido">
+
+        <!-- Banner -->
+
+        <section class="banner">
+
+            <div class="texto-banner">
+
+                <h2>
+                    Sistema de Gestión de Eventos Tecnológicos
+                </h2>
+
+                <p>
+                    Administra ponentes y eventos de una manera sencilla,
+                    moderna y profesional.
+                </p>
+
+            </div>
+
+        </section>
+                <!--====================================
+                GESTIÓN DE PONENTES
+        =====================================-->
+
+        <section class="card" id="ponentes">
+
+            <div class="titulo-card">
+                <i class="fa-solid fa-user-tie"></i>
+                <h2>Gestión de Ponentes</h2>
+            </div>
+
+            <div class="contenido-card">
+
+                <!-- Formulario -->
+
+                <div class="formulario">
+
+                    <input type="hidden" id="idPonente">
+
+                    <div class="grupo">
+
+                        <label>Nombre Completo</label>
+                        <input
+                                type="text"
+                                id="nombre"
+                                placeholder="Ingrese el nombre">
+
+                    </div>
+
+                    <div class="grupo">
+
+                        <label>Especialidad</label>
+                        <input
+                                type="text"
+                                id="especialidad"
+                                placeholder="Ej: Inteligencia Artificial">
+
+                    </div>
+
+                    <div class="grupo">
+
+                        <label>Correo Electrónico</label>
+                        <input
+                                type="email"
+                                id="email"
+                                placeholder="correo@ejemplo.com">
+
+                    </div>
+
+                    <div class="grupo">
+
+                        <label>Años de Experiencia</label>
+
+                        <input
+                                type="number"
+                                id="aniosExperiencia"
+                                placeholder="0">
+
+                    </div>
+
+                    <div class="botones">
+
+                        <button
+                                class="btnGuardar"
+                                onclick="guardarPonente()">
+
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Guardar
+
+                        </button>
+
+                        <button
+                                class="btnLimpiar"
+                                onclick="limpiarPonente()"
+                                type="button">
+
+                            <i class="fa-solid fa-broom"></i>
+                            Limpiar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Tabla -->
+
+                <div class="tabla">
+
+                    <table>
+
+                        <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Nombre</th>
+                            <th>Especialidad</th>
+                            <th>Correo</th>
+                            <th>Experiencia</th>
+                            <th>Acciones</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="tablaPonentes">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+                <!--====================================
+                GESTIÓN DE EVENTOS
+        =====================================-->
+
+        <section class="card" id="eventos">
+
+            <div class="titulo-card">
+                <i class="fa-solid fa-calendar-days"></i>
+                <h2>Gestión de Eventos</h2>
+            </div>
+
+            <div class="contenido-card">
+
+                <!-- Formulario -->
+
+                <div class="formulario">
+
+                    <input type="hidden" id="idEvento">
+
+                    <div class="grupo">
+
+                        <label>Nombre del Evento</label>
+
+                        <input
+                                type="text"
+                                id="nombreEvento"
+                                placeholder="Ingrese el nombre del evento">
+
+                    </div>
+
+                    <div class="grupo">
+
+                        <label>Tipo</label>
+
+                        <input
+                                type="text"
+                                id="tipo"
+                                placeholder="Conferencia, Hackathon, Taller">
+
+                    </div>
+
+                    <div class="grupo">
+
+                        <label>Fecha</label>
+
+                        <input
+                                type="date"
+                                id="fecha">
+
+                    </div>
+
+                    <div class="grupo">
+
+                        <label>Capacidad</label>
+
+                        <input
+                                type="number"
+                                id="capacidad"
+                                placeholder="Número de asistentes">
+
+                    </div>
+
+                    <div class="grupo">
+
+                        <label>Ponente</label>
+
+                        <select id="ponente">
+
+                            <option value="">
+                                Seleccione un Ponente
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="botones">
+
+                        <button
+                                class="btnGuardar"
+                                onclick="guardarEvento()">
+
+                            <i class="fa-solid fa-floppy-disk"></i>
+                            Guardar
+
+                        </button>
+
+                        <button
+                                class="btnLimpiar"
+                                onclick="limpiarEvento()"
+                                type="button">
+
+                            <i class="fa-solid fa-broom"></i>
+                            Limpiar
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <!-- Tabla -->
+
+                <div class="tabla">
+
+                    <table>
+
+                        <thead>
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Evento</th>
+                            <th>Tipo</th>
+                            <th>Fecha</th>
+                            <th>Capacidad</th>
+                            <th>Ponente</th>
+                            <th>Acciones</th>
+
+                        </tr>
+
+                        </thead>
+
+                        <tbody id="tablaEventos">
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<footer>
+
+    <p>
+        © 2026 TechEvent | Sistema de Gestión de Eventos Tecnológicos
+    </p>
+
+</footer>
+
+<script src="app.js"></script>
+
+</body>
+</html>
